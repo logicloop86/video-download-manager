@@ -2,8 +2,23 @@ import path from 'node:path';
 import fs from 'node:fs';
 import dotenv from 'dotenv';
 
-/** 项目根目录（server/src 或 server/dist 的上级的上级）。 */
-export const PROJECT_ROOT = path.resolve(__dirname, '..', '..');
+/**
+ * 项目根目录（优先级从高到低）：
+ *
+ * 1. 环境变量 VDM_PROJECT_ROOT       → 用户/打包脚本显式指定（推荐 -node 资产等场景）
+ * 2. process.pkg 环境                → 以「可执行文件所在目录」为根，方便分发 web/dist / .env
+ * 3. 常规（源码 / tsc 构建后运行）   → server/dist 的上级目录（即项目根）
+ */
+function resolveProjectRoot(): string {
+  if (process.env.VDM_PROJECT_ROOT?.trim()) {
+    const p = process.env.VDM_PROJECT_ROOT.trim();
+    return path.isAbsolute(p) ? p : path.resolve(process.cwd(), p);
+  }
+  const isPkg = typeof (process as unknown as { pkg?: unknown }).pkg !== 'undefined';
+  if (isPkg) return path.dirname(process.execPath);
+  return path.resolve(__dirname, '..', '..');
+}
+export const PROJECT_ROOT = resolveProjectRoot();
 
 dotenv.config({ path: path.join(PROJECT_ROOT, '.env') });
 

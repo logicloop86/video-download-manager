@@ -9,10 +9,14 @@
     "build": "pnpm --filter @vdm/server build && pnpm --filter @vdm/web build",
     "start": "pnpm --filter @vdm/server start",
     "typecheck": "pnpm --filter @vdm/server typecheck && pnpm --filter @vdm/web typecheck",
-    "clean": "rimraf server/dist web/dist"
+    "clean": "rimraf server/dist web/dist release",
+    "release": "node scripts/make-release.mjs",
+    "release:node-only": "node scripts/make-release.mjs --skip-pkg"
   },
   "devDependencies": {
+    "@yao-pkg/pkg": "^6.22.0",
     "concurrently": "^9.1.0",
+    "esbuild": "^0.28.2",
     "playwright-core": "1.61.1",
     "rimraf": "^6.0.1"
   },

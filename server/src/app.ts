@@ -1,6 +1,6 @@
 import express from 'express';
 import cors from 'cors';
-import path from 'node:path';
+import path, { isAbsolute } from 'node:path';
 import fs from 'node:fs';
 import apiRouter from './routes';
 import { notFoundHandler, errorHandler } from './middleware/errorHandler';
@@ -32,7 +32,12 @@ export function createApp(): express.Express {
   app.use('/api', apiRouter);
 
   // 生产模式：托管前端构建产物（若存在）
-  const webDist = path.join(PROJECT_ROOT, 'web', 'dist');
+  // 优先级：1) 环境变量 WEB_DIST_DIR 显式指定
+  //         2) 常规 pnpm workspace 位置: <PROJECT_ROOT>/web/dist
+  const envWebDist = process.env.WEB_DIST_DIR?.trim();
+  const webDist = envWebDist
+    ? (isAbsolute(envWebDist) ? envWebDist : path.join(PROJECT_ROOT, envWebDist))
+    : path.join(PROJECT_ROOT, 'web', 'dist');
   if (fs.existsSync(webDist)) {
     app.use(express.static(webDist));
     app.get('*', (req, res, next) => {
