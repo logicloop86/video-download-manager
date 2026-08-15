@@ -1,0 +1,23 @@
+{
+  "name": "video-download-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "在线视频下载管理器 — 统一管理你的在线视频下载任务",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,magenta \"pnpm --filter @vdm/server dev\" \"pnpm --filter @vdm/web dev\"",
+    "build": "pnpm --filter @vdm/server build && pnpm --filter @vdm/web build",
+    "start": "pnpm --filter @vdm/server start",
+    "typecheck": "pnpm --filter @vdm/server typecheck && pnpm --filter @vdm/web typecheck",
+    "clean": "rimraf server/dist web/dist"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "playwright-core": "1.61.1",
+    "rimraf": "^6.0.1"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "packageManager": "pnpm@11.21.0"
+}

@@ -1,0 +1,20 @@
+services:
+  video-download-manager:
+    build: .
+    container_name: video-download-manager
+    ports:
+      - "4000:4000"
+    environment:
+      DOWNLOADER_MODE: auto
+      DATABASE_PATH: /data/vdm.db
+      DOWNLOAD_DIR: /data/downloads
+      MAX_CONCURRENT: "3"
+      REQUEST_TIMEOUT: "30"
+      AUTO_RETRY: "2"
+      TZ: Asia/Shanghai
+    volumes:
+      - vdm-data:/data
+    restart: unless-stopped
+
+volumes:
+  vdm-data:
