@@ -9,6 +9,7 @@ const PLATFORM_GRADIENTS: Record<Platform, string> = {
   x: 'from-slate-700 to-slate-900',
   tiktok: 'from-cyan-400 to-rose-500',
   douyin: 'from-rose-500 to-slate-900',
+  kuaishou: 'from-orange-500 to-amber-400',
   instagram: 'from-amber-400 to-fuchsia-600',
   unknown: 'from-slate-500 to-slate-700',
 };

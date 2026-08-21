@@ -1,0 +1,22 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/tasks/tasks",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarTitleText": "视频下载管理器",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f8fafc"
+  },
+  "tabBar": {
+    "color": "#64748b",
+    "selectedColor": "#2563eb",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "下载" },
+      { "pagePath": "pages/tasks/tasks", "text": "任务" },
+      { "pagePath": "pages/settings/settings", "text": "设置" }
+    ]
+  }
+}

@@ -15,6 +15,7 @@ const PLATFORM_COLORS: Record<Platform, [string, string]> = {
   x: ['#000000', '#333333'],
   tiktok: ['#25f4ee', '#fe2c55'],
   douyin: ['#fe2c55', '#1b1b1b'],
+  kuaishou: ['#ff4906', '#ff9a38'],
   instagram: ['#f09433', '#bc1888'],
   unknown: ['#64748b', '#334155'],
 };

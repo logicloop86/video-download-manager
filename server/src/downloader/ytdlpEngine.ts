@@ -5,8 +5,9 @@ import { config } from '../config';
 import { AppError } from '../lib/errors';
 import { ensureDir, partialFilesSize, listFinalFiles, removeFileQuietly } from '../lib/disk';
 import { logger } from '../lib/logger';
-import { resolveYtdlp, spawnToFiles, readTail, parseFinalPath } from './ytdlp';
+import { resolveYtdlp, spawnToFiles, readTail, parseFinalPath, ytdlpCookieArgs } from './ytdlp';
 import { removeCornerWatermarks } from './watermarkRemover';
+import { resolveKuaishouInfo } from './kuaishou';
 import type { DownloadEngine, DownloadRequest, EngineOutcome, ProgressUpdate } from './downloadEngine';
 import { TaskController } from './downloadEngine';
 
@@ -23,10 +24,11 @@ export function buildFormatSelector(resolution: string, format: string): string 
   // Do not fall back to arbitrary video/audio streams when MP4 was requested.
   // For example, a VP9/Opus pair can be remuxed into a file named `.mp4`, but
   // several desktop and mobile players cannot decode that combination. Limit
-  // MP4 selections to the broadly compatible H.264/AAC pair instead.
+  // MP4 selections to the broadly compatible H.264/AAC pair instead. YouTube
+  // labels these codecs avc1/mp4a while Douyin reports h264/aac, so accept both.
   if (ext === 'mp4') {
     const size = height === null ? '' : `[height<=${height}]`;
-    return `bestvideo${size}[ext=mp4][vcodec^=avc1]+bestaudio[ext=${audioExt}][acodec^=mp4a]/best${size}[ext=mp4][vcodec^=avc1][acodec^=mp4a]`;
+    return `bestvideo${size}[ext=mp4][vcodec~='^(avc1|h264)']+bestaudio[ext=${audioExt}][acodec~='^(mp4a|aac)']/best${size}[ext=mp4][vcodec~='^(avc1|h264)'][acodec~='^(mp4a|aac)']`;
   }
 
   if (height === null) {
@@ -59,6 +61,10 @@ export class YtdlpEngine implements DownloadEngine {
     }
     ensureDir(req.saveDir);
 
+    // Kuaishou share links are HTML pages rather than media URLs. Re-resolve
+    // directly before every attempt because the public MP4 address is timed.
+    const inputUrl = req.platform === 'kuaishou' ? (await resolveKuaishouInfo(req.url)).mediaUrl : req.url;
+
     const outTemplate = path.join(req.saveDir, `${req.baseName}.%(ext)s`);
     const args: string[] = [
       ...ytdlp.argsPrefix,
@@ -70,11 +76,12 @@ export class YtdlpEngine implements DownloadEngine {
       '--retries',
       String(Math.max(3, config.autoRetry + 2)),
       '-f',
-      req.selector,
+      req.platform === 'kuaishou' ? 'best' : req.selector,
       '-o',
       outTemplate,
       '--print',
       'after_move:filepath',
+      ...ytdlpCookieArgs(),
     ];
     // `--ffmpeg-location ffmpeg` is interpreted by yt-dlp as a literal file
     // path, not a PATH lookup. In the default configuration that disables the
@@ -91,7 +98,10 @@ export class YtdlpEngine implements DownloadEngine {
       args.push('--merge-output-format', req.format || 'mp4');
     }
     if (config.maxSpeedBytesPerSec > 0) args.push('--limit-rate', String(config.maxSpeedBytesPerSec));
-    args.push(req.url);
+    // Keep the request context consistent with Kuaishou's web player. This is
+    // not an authentication header; the signed URL remains the authority.
+    if (req.platform === 'kuaishou') args.push('--add-header', 'Referer:https://www.kuaishou.com/');
+    args.push(inputUrl);
 
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vdm-dl-'));
     const stdoutFile = path.join(tmpDir, 'stdout.log');

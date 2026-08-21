@@ -19,11 +19,12 @@ export type ErrorCode =
   | 'EXTRACTOR_NOT_FOUND'
   | 'BAD_REQUEST'
   | 'WATERMARK_UNSUPPORTED'
+  | 'AUTH_REQUIRED'
   | 'INTERNAL_ERROR';
 
 const MESSAGES: Record<ErrorCode, string> = {
   INVALID_URL: 'URL 无效：请检查链接格式是否正确',
-  UNSUPPORTED_PLATFORM: '当前平台不支持：仅支持 YouTube、Bilibili、Vimeo、X、TikTok、抖音、Instagram',
+  UNSUPPORTED_PLATFORM: '当前平台不支持：仅支持 YouTube、Bilibili、Vimeo、X、TikTok、抖音、快手、Instagram',
   VIDEO_NOT_FOUND: '视频不存在或已被删除',
   VIDEO_UNAVAILABLE: '视频资源不可访问：可能受地区、权限或平台限制',
   NETWORK_ERROR: '网络连接中断：请检查网络后重试',
@@ -37,6 +38,7 @@ const MESSAGES: Record<ErrorCode, string> = {
   EXTRACTOR_NOT_FOUND: '下载引擎不可用：未检测到 yt-dlp，请安装或切换为模拟模式',
   BAD_REQUEST: '请求参数错误',
   WATERMARK_UNSUPPORTED: '去水印仅支持 MP4 视频',
+  AUTH_REQUIRED: '抖音要求有效会话 Cookie：请在 .env 配置 YTDLP_COOKIES_FROM_BROWSER=chrome，使用已登录的浏览器后重启服务',
   INTERNAL_ERROR: '服务器内部错误',
 };
 
@@ -70,6 +72,9 @@ export function mapErrorToCode(err: unknown): { code: ErrorCode; message: string
     return { code: 'NETWORK_ERROR', message: MESSAGES.NETWORK_ERROR };
   }
   if (/eperm|eacces|write|enoent.*open/i.test(msg)) return { code: 'WRITE_FAILED', message: MESSAGES.WRITE_FAILED };
+  if (/fresh cookies|cookies?.*(needed|required)|cookie.*expired/i.test(lower)) {
+    return { code: 'AUTH_REQUIRED', message: MESSAGES.AUTH_REQUIRED };
+  }
   if (/private|members-only|login|sign in|age|region|geo|unavailable|not available/i.test(lower)) {
     return { code: 'VIDEO_UNAVAILABLE', message: MESSAGES.VIDEO_UNAVAILABLE };
   }

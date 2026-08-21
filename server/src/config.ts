@@ -55,6 +55,8 @@ export interface Config {
   ytdlpPython: string;
   /** yt-dlp 模块所在目录（配合 ytdlpPython 使用，写入 PYTHONPATH）。 */
   ytdlpPythonPath: string;
+  /** Optional yt-dlp browser profile for sites that require a fresh session. */
+  ytdlpCookiesFromBrowser: string;
   ffmpegPath: string;
   maxConcurrent: number;
   maxSpeedBytesPerSec: number;
@@ -63,6 +65,10 @@ export interface Config {
   defaultQuality: string;
   defaultFormat: string;
   allowedPlatforms: string[];
+  /** 微信小程序 Banner 广告位 ID；留空即不展示广告。 */
+  miniProgramBannerAdUnitId: string;
+  /** 微信小程序激励视频广告位 ID；留空即不展示广告。 */
+  miniProgramRewardedAdUnitId: string;
   version: string;
 }
 
@@ -84,6 +90,7 @@ export function loadConfig(): Config {
     ytdlpPythonPath: process.env.YTDLP_PYTHONPATH?.trim()
       ? resolvePath(process.env.YTDLP_PYTHONPATH.trim())
       : '',
+    ytdlpCookiesFromBrowser: readString(process.env.YTDLP_COOKIES_FROM_BROWSER, ''),
     ffmpegPath: readString(process.env.FFMPEG_PATH, 'ffmpeg'),
     maxConcurrent: readInt(process.env.MAX_CONCURRENT, 3),
     maxSpeedBytesPerSec: readInt(process.env.MAX_SPEED, 0),
@@ -91,9 +98,11 @@ export function loadConfig(): Config {
     autoRetry: readInt(process.env.AUTO_RETRY, 2),
     defaultQuality: readString(process.env.DEFAULT_QUALITY, 'best'),
     defaultFormat: readString(process.env.DEFAULT_FORMAT, 'mp4'),
+    miniProgramBannerAdUnitId: readString(process.env.MINIPROGRAM_BANNER_AD_UNIT_ID, ''),
+    miniProgramRewardedAdUnitId: readString(process.env.MINIPROGRAM_REWARDED_AD_UNIT_ID, ''),
     allowedPlatforms: readString(
       process.env.ALLOWED_PLATFORMS,
-      'youtube,bilibili,vimeo,x,tiktok,douyin,instagram',
+      'youtube,bilibili,vimeo,x,tiktok,douyin,kuaishou,instagram',
     )
       .split(',')
       .map((s) => s.trim())

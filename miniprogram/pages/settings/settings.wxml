@@ -1,0 +1,8 @@
+<view class="page">
+  <view class="card">
+    <view class="title">后端服务地址</view>
+    <view class="muted hint">填入部署后的 HTTPS 服务地址，例如 https://download.example.com。微信公众平台需将该域名加入 request 与 downloadFile 合法域名。</view>
+    <input class="input" value="{{apiBase}}" placeholder="https://download.example.com" bindinput="onInput" />
+    <button class="primary" loading="{{checking}}" bindtap="check">保存并测试连接</button>
+  </view>
+</view>

@@ -7,8 +7,9 @@ import { detectPlatform } from '../platforms/platforms';
 import { config } from '../config';
 import { AppError, mapErrorToCode } from '../lib/errors';
 import { formatDuration } from '../lib/format';
-import { resolveYtdlp, spawnToFiles, readTail } from './ytdlp';
+import { resolveYtdlp, spawnToFiles, readTail, ytdlpCookieArgs } from './ytdlp';
 import { generateSimulatedMeta } from './simulator';
+import { extractKuaishouMeta } from './kuaishou';
 
 interface YtdlpFormat {
   format_id?: string;
@@ -111,6 +112,13 @@ export async function extractMeta(url: string): Promise<VideoMeta> {
     return generateSimulatedMeta(url);
   }
 
+  // yt-dlp does not currently expose a Kuaishou extractor. Public share
+  // pages contain a short-lived direct MP4 URL, resolved by our platform
+  // adapter instead of treating the share link as a generic video.
+  if (detectPlatform(url) === 'kuaishou') {
+    return extractKuaishouMeta(url);
+  }
+
   const ytdlp = resolveYtdlp();
   if (!ytdlp) {
     // `auto` 表示自动发现真实下载器，而不是静默产出无法播放的伪 MP4。
@@ -128,6 +136,7 @@ export async function extractMeta(url: string): Promise<VideoMeta> {
     '--no-playlist',
     '--no-warnings',
     '--skip-download',
+    ...ytdlpCookieArgs(),
     '--socket-timeout',
     String(config.requestTimeoutSec),
     url,

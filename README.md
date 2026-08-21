@@ -34,6 +34,7 @@ A full-featured, modern UI online video download manager. Paste a public video U
 | Settings Page | Quality/Format, Concurrency, Save Dir, Rate Limit, Timeout, Retries, Theme (Light/Dark/System), System Status |
 | File Management | Open folder, Delete file (strictly separate from "Delete record") |
 | Responsive UI | Desktop / Tablet / Mobile adaptive, no horizontal scroll on mobile |
+| WeChat Mini Program | Native client for parsing, default watermark-repair tasks, queue control, and saving completed videos; see [`miniprogram/README.md`](miniprogram/README.md) |
 | Docker Deploy | One command: `docker compose up -d` |
 | Task Recovery | Unfinished tasks re-enqueue automatically after restart with partial chunks preserved |
 | Simulator Engine | Full offline demo & automated test suite without needing yt-dlp/ffmpeg |
@@ -206,6 +207,7 @@ Copy `.env.example` → `.env` and edit:
 | `YTDLP_PATH` | `./bin/yt-dlp.exe` | yt-dlp binary path |
 | `YTDLP_PYTHON` | — | Python interpreter path (for module mode) |
 | `YTDLP_PYTHONPATH` | — | yt-dlp module directory, injected into PYTHONPATH |
+| `YTDLP_COOKIES_FROM_BROWSER` | — | Optional browser profile, such as `chrome`, for platforms that require the user's fresh login session |
 | `FFMPEG_PATH` | `ffmpeg` | ffmpeg binary path |
 | `MAX_CONCURRENT` | `3` | Max concurrent downloads (1–10) |
 | `MAX_SPEED` | `0` | Rate limit bytes/sec, 0 = unlimited |
@@ -213,6 +215,8 @@ Copy `.env.example` → `.env` and edit:
 | `AUTO_RETRY` | `2` | Automatic retries on failure |
 | `DEFAULT_QUALITY` | `best` | Default quality: `best` `1080p` `720p` etc. |
 | `DEFAULT_FORMAT` | `mp4` | Default format: `mp4` `webm` `m4a` `mp3` |
+| `MINIPROGRAM_BANNER_AD_UNIT_ID` | — | Optional WeChat Mini Program banner ad unit ID; empty disables it |
+| `MINIPROGRAM_REWARDED_AD_UNIT_ID` | — | Optional WeChat Mini Program rewarded-video ad unit ID; empty disables it |
 | `ALLOWED_PLATFORMS` | `youtube,bilibili,vimeo,x,tiktok,instagram` | Platform whitelist (comma separated) |
 
 ### Download Modes
@@ -256,6 +260,7 @@ Uniform error format:
 | `GET` | `/api/stats` | Dashboard statistics | — |
 | `GET` | `/api/settings` | Read settings | — |
 | `PUT` | `/api/settings` | Update settings | `Settings` JSON |
+| `GET` | `/api/ads/config` | WeChat Mini Program ad unit IDs (empty ID means disabled) | — |
 | `GET` | `/api/settings/system` | System status (version/db/disk) | — |
 | `POST` | `/api/files/open` | Reveal in file manager | `{ path: string }` |
 

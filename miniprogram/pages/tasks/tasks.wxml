@@ -1,0 +1,16 @@
+<view class="page">
+  <view wx:if="{{!tasks.length && !loading}}" class="empty">暂无任务</view>
+  <view wx:for="{{tasks}}" wx:key="id" class="card task">
+    <view class="task-title">{{item.title}}</view>
+    <view class="muted">{{item.platformName}} · {{item.qualityLabel}}</view>
+    <view class="status">{{item.status === 'downloading' ? '下载中' : item.status === 'waiting' ? '等待中' : item.status === 'paused' ? '已暂停' : item.status === 'completed' ? '已完成' : '失败'}}</view>
+    <progress wx:if="{{item.status === 'downloading' || item.status === 'paused'}}" percent="{{item.progress}}" active="{{item.status === 'downloading'}}" stroke-width="8" color="#2563eb" />
+    <view wx:if="{{item.error}}" class="danger">{{item.error}}</view>
+    <view class="actions">
+      <button wx:if="{{item.status === 'downloading'}}" size="mini" data-id="{{item.id}}" data-action="pause" bindtap="action">暂停</button>
+      <button wx:if="{{item.status === 'paused'}}" size="mini" data-id="{{item.id}}" data-action="resume" bindtap="action">继续</button>
+      <button wx:if="{{item.status === 'failed'}}" size="mini" data-id="{{item.id}}" data-action="retry" bindtap="action">重试</button>
+      <button wx:if="{{item.status === 'completed'}}" class="primary" size="mini" data-id="{{item.id}}" bindtap="save">保存到相册</button>
+    </view>
+  </view>
+</view>

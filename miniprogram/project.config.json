@@ -1,0 +1,12 @@
+{
+  "compileType": "miniprogram",
+  "libVersion": "3.7.0",
+  "miniprogramRoot": "./",
+  "projectname": "video-download-manager",
+  "appid": "touristappid",
+  "setting": {
+    "es6": true,
+    "minified": true,
+    "urlCheck": true
+  }
+}

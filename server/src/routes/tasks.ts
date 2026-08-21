@@ -53,6 +53,22 @@ router.get(
   }),
 );
 
+/**
+ * Return a completed file for the mobile client. The mini program downloads
+ * the stream with wx.downloadFile and saves it to its own sandbox/album.
+ */
+router.get(
+  '/:id/file',
+  asyncHandler(async (req, res) => {
+    const task = taskService.getTask(req.params.id);
+    if (!task) throw new AppError('TASK_NOT_FOUND', 404);
+    if (task.status !== 'completed' || !task.filePath || !fs.existsSync(task.filePath)) {
+      throw new AppError('VIDEO_NOT_FOUND', 404);
+    }
+    res.download(task.filePath);
+  }),
+);
+
 router.post('/:id/pause', asyncHandler(async (req, res) => res.json(downloadQueue.pause(req.params.id))));
 router.post('/:id/resume', asyncHandler(async (req, res) => res.json(downloadQueue.resume(req.params.id))));
 router.post('/:id/cancel', asyncHandler(async (req, res) => res.json(downloadQueue.cancel(req.params.id))));

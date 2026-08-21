@@ -56,7 +56,7 @@ export default function Home() {
   const [resolution, setResolution] = useState('best');
   const [format, setFormat] = useState('mp4');
   const [saveDir, setSaveDir] = useState('');
-  const [removeWatermark, setRemoveWatermark] = useState(false);
+  const [removeWatermark, setRemoveWatermark] = useState(true);
 
   useEffect(() => {
     api

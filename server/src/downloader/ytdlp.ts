@@ -48,6 +48,11 @@ export function ytdlpAvailable(): boolean {
   return resolveYtdlp() !== null;
 }
 
+/** Optional user-configured browser profile used to supply their own session. */
+export function ytdlpCookieArgs(): string[] {
+  return config.ytdlpCookiesFromBrowser ? ['--cookies-from-browser', config.ytdlpCookiesFromBrowser] : [];
+}
+
 export interface FileSpawnOptions {
   args: string[];
   cwd?: string;

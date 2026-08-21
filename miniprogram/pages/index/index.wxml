@@ -1,0 +1,27 @@
+<view class="page">
+  <view class="card notice">
+    <view class="notice-title">使用须知</view>
+    <view>仅下载自身拥有版权、已获授权或公开可自由获取的资源。请遵守平台规则与适用法律。</view>
+  </view>
+  <view class="card">
+    <view class="title">粘贴视频链接</view>
+    <textarea class="url-input" value="{{url}}" placeholder="可直接粘贴抖音、TikTok 等分享文案" auto-height="true" bindinput="onUrlInput" />
+    <button class="primary" loading="{{parsing}}" bindtap="parse">解析视频</button>
+    <view class="muted setting-link" bindtap="toSettings">无法解析？先设置服务地址</view>
+  </view>
+  <view wx:if="{{meta}}" class="card">
+    <view class="title">{{meta.title}}</view>
+    <view class="muted">{{meta.platformName}} · {{meta.author}} · {{meta.durationText}}</view>
+    <view class="field-label">下载质量</view>
+    <picker range="{{meta.availableResolutions}}" value="0" bindchange="onResolutionChange">
+      <view class="picker">{{resolution === 'best' ? '最佳画质' : resolution}}</view>
+    </picker>
+    <checkbox-group bindchange="onWatermarkChange">
+      <label class="check-row"><checkbox value="watermark" checked="{{removeWatermark}}" color="#2563eb" />去除角标水印（默认开启）</label>
+    </checkbox-group>
+    <view class="muted">仅 MP4；会重新编码，四角字幕或重要画面可能受影响。</view>
+    <button class="primary create" loading="{{adding}}" bindtap="create">加入下载队列</button>
+    <button wx:if="{{hasRewardedAd}}" class="ad-support" bindtap="watchRewardAd">观看广告支持开发者</button>
+  </view>
+  <ad wx:if="{{bannerAdUnitId}}" unit-id="{{bannerAdUnitId}}" ad-type="banner" ad-theme="white"></ad>
+</view>

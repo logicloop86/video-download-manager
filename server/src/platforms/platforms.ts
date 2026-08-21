@@ -12,6 +12,15 @@ interface PlatformRule {
   pathPattern?: RegExp;
 }
 
+/** Extract the first URL from a platform's copied share text. */
+export function extractUrl(input: string): string {
+  const trimmed = input.trim();
+  const match = /https?:\/\/[^\s<>"'`，。！？；、]+/i.exec(trimmed);
+  if (!match) return trimmed;
+  // Share sheets often append punctuation immediately after the URL.
+  return match[0].replace(/[)\]}>.,!?;:]+$/g, '');
+}
+
 const RULES: PlatformRule[] = [
   {
     platform: 'youtube',
@@ -41,6 +50,10 @@ const RULES: PlatformRule[] = [
   {
     platform: 'douyin',
     hostPatterns: [/(^|\.)douyin\.com$/i, /(^|\.)iesdouyin\.com$/i],
+  },
+  {
+    platform: 'kuaishou',
+    hostPatterns: [/(^|\.)kuaishou\.com$/i, /(^|\.)chenzhongtech\.com$/i, /(^|\.)kwai\.com$/i],
   },
   {
     platform: 'instagram',
@@ -86,7 +99,7 @@ export function isAllowedPlatform(platform: Platform, allowed: string[]): boolea
 
 /** 规范化输入：去空白、补全协议。 */
 export function normalizeUrl(input: string): string {
-  const trimmed = input.trim();
+  const trimmed = extractUrl(input);
   if (/^https?:\/\//i.test(trimmed)) return trimmed;
   return `https://${trimmed}`;
 }
@@ -97,7 +110,7 @@ export function normalizeUrl(input: string): string {
  * 失败时抛出携带中文提示的 AppError。
  */
 export function validateAndNormalize(input: string, allowed: string[]): string {
-  const trimmed = input.trim();
+  const trimmed = extractUrl(input);
   if (!trimmed) throw new AppError('INVALID_URL', 400);
   const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
   if (!isValidUrl(candidate)) throw new AppError('INVALID_URL', 400);

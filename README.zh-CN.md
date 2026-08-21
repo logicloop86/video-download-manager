@@ -34,6 +34,7 @@
 | 设置页 | 下载质量/格式、并发数、保存目录、限速、超时、重试次数、主题（浅色/深色/系统）、系统状态 |
 | 文件管理 | 打开文件夹、删除文件（与「删除记录」严格区分） |
 | 响应式设计 | 桌面 / 平板 / 手机自适应，移动端无横向滚动 |
+| 微信小程序端 | 原生小程序支持解析、默认去水印任务、队列控制与保存已完成视频；见 [`miniprogram/README.md`](miniprogram/README.md) |
 | Docker 一键部署 | `docker compose up -d` 一键启动 |
 | 任务恢复 | 服务重启后未完成任务自动重新排队，保留续传分片 |
 | 离线模拟引擎 | 无需安装 yt-dlp/ffmpeg，全流程可离线演示、自动化测试 |
@@ -213,6 +214,8 @@ docker compose up -d
 | `AUTO_RETRY` | `2` | 失败自动重试次数 |
 | `DEFAULT_QUALITY` | `best` | 默认画质：`best` `1080p` `720p` 等 |
 | `DEFAULT_FORMAT` | `mp4` | 默认格式：`mp4` `webm` `m4a` `mp3` |
+| `MINIPROGRAM_BANNER_AD_UNIT_ID` | — | 可选：微信小程序 Banner 广告位 ID，留空则不展示 |
+| `MINIPROGRAM_REWARDED_AD_UNIT_ID` | — | 可选：微信小程序激励视频广告位 ID，留空则不展示 |
 | `ALLOWED_PLATFORMS` | `youtube,bilibili,vimeo,x,tiktok,instagram` | 平台白名单（逗号分隔） |
 
 ### 下载模式说明
@@ -256,6 +259,7 @@ docker compose up -d
 | `GET` | `/api/stats` | Dashboard 统计 | — |
 | `GET` | `/api/settings` | 读取设置 | — |
 | `PUT` | `/api/settings` | 更新设置 | `Settings` JSON |
+| `GET` | `/api/ads/config` | 微信小程序广告位 ID（空字符串表示未启用） | — |
 | `GET` | `/api/settings/system` | 系统状态（版本/数据库/磁盘） | — |
 | `POST` | `/api/files/open` | 在文件管理器中打开 | `{ path: string }` |
 

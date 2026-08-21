@@ -1,0 +1,5 @@
+.empty { padding: 180rpx 0; text-align: center; color: #94a3b8; }
+.task-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.status { margin: 18rpx 0 12rpx; color: #2563eb; font-size: 26rpx; }
+.actions { display: flex; gap: 16rpx; margin-top: 20rpx; }
+.danger { margin-top: 14rpx; font-size: 24rpx; }

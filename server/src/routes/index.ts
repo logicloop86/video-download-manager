@@ -5,6 +5,7 @@ import historyRouter from './history';
 import statsRouter from './stats';
 import settingsRouter from './settings';
 import filesRouter from './files';
+import adsRouter from './ads';
 
 const router = Router();
 
@@ -14,5 +15,6 @@ router.use('/history', historyRouter);
 router.use('/stats', statsRouter);
 router.use('/settings', settingsRouter);
 router.use('/files', filesRouter);
+router.use('/ads', adsRouter);
 
 export default router;

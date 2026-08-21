@@ -1,0 +1,9 @@
+.notice { border: 1rpx solid #fcd34d; background: #fffbeb; color: #92400e; font-size: 24rpx; line-height: 1.7; }
+.notice-title { margin-bottom: 8rpx; font-weight: 700; font-size: 28rpx; }
+.url-input { box-sizing: border-box; width: 100%; min-height: 150rpx; margin: 24rpx 0; padding: 20rpx; border: 1rpx solid #cbd5e1; border-radius: 12rpx; font-size: 28rpx; }
+.setting-link { margin-top: 20rpx; text-align: center; color: #2563eb; }
+.field-label { margin-top: 24rpx; font-size: 26rpx; font-weight: 600; }
+.picker { margin: 12rpx 0 20rpx; padding: 20rpx; border-radius: 12rpx; background: #f1f5f9; }
+.check-row { display: block; margin: 14rpx 0; font-size: 28rpx; }
+.create { margin-top: 24rpx; }
+.ad-support { margin-top: 16rpx; color: #475569; background: #f1f5f9; }

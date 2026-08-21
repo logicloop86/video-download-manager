@@ -7,7 +7,7 @@ export type TaskStatus =
   | 'failed'
   | 'cancelled';
 
-export type Platform = 'youtube' | 'bilibili' | 'vimeo' | 'x' | 'tiktok' | 'douyin' | 'instagram' | 'unknown';
+export type Platform = 'youtube' | 'bilibili' | 'vimeo' | 'x' | 'tiktok' | 'douyin' | 'kuaishou' | 'instagram' | 'unknown';
 
 export const PLATFORM_NAMES: Record<Platform, string> = {
   youtube: 'YouTube',
@@ -16,6 +16,7 @@ export const PLATFORM_NAMES: Record<Platform, string> = {
   x: 'X (Twitter)',
   tiktok: 'TikTok',
   douyin: '抖音',
+  kuaishou: '快手',
   instagram: 'Instagram',
   unknown: '未知平台',
 };

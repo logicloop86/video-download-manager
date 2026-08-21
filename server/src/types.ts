@@ -19,6 +19,7 @@ export type Platform =
   | 'x'
   | 'tiktok'
   | 'douyin'
+  | 'kuaishou'
   | 'instagram'
   | 'unknown';
 
@@ -29,6 +30,7 @@ export const PLATFORM_NAMES: Record<Platform, string> = {
   x: 'X (Twitter)',
   tiktok: 'TikTok',
   douyin: '抖音',
+  kuaishou: '快手',
   instagram: 'Instagram',
   unknown: '未知平台',
 };
@@ -165,4 +167,15 @@ export interface SystemStatus {
   diskFreeBytes: number;
   diskTotalBytes: number;
   taskCount: number;
+}
+
+/**
+ * 由后端下发给微信小程序的可选广告配置。
+ *
+ * 仅包含微信广告位 ID；广告 SDK 的生命周期和任何用户侧数据均由小程序处理。
+ * 空字符串表示对应广告位未启用。
+ */
+export interface MiniProgramAdConfig {
+  bannerAdUnitId: string;
+  rewardedAdUnitId: string;
 }
